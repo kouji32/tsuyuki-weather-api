@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#667463" />
+    <title>TSUYUKI Weather</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="phone">
+      <header class="brandbar">
+        <div class="brand-mark" aria-label="TSUYUKI 露木建設工業">
+          <img
+            class="brand-logo"
+            src="/static/tsuyuki_logo_brand.png"
+            alt="TSUYUKI 露木建設工業"
+            onerror="this.classList.add('is-error')"
+          />
+          <div class="brand-fallback">
+            TSUYUKI
+            <small>露木建設工業</small>
+          </div>
+        </div>
+      </header>
+
+      <main class="page">
+        <section class="hero">
+          <p class="eyebrow">露木建設工業 天気情報</p>
+          <h1>TSUYUKI Weather</h1>
+          <p class="lead">露木建設工業 周辺の天気確認に利用できます。</p>
+        </section>
+
+        <section class="stack" aria-label="天気検索フォーム">
+          <section class="panel">
+          <div class="panel__header">
+            <span class="section-number">01</span>
+            <div>
+              <h2>厚木市の天気</h2>
+              <p>業務開始前の天候確認に利用できます。</p>
+            </div>
+          </div>
+          <button id="atsugi-current-button" class="quick-button" type="button">
+            厚木市の天気を確認
+          </button>
+          <form id="current-form" class="form">
+            <label>
+              都市名
+              <input
+                id="current-city"
+                type="text"
+                value="Atsugi,JP"
+                placeholder="厚木市 / 例: Atsugi,JP"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              言語
+              <select id="current-lang">
+                <option value="ja">ja</option>
+                <option value="en">en</option>
+              </select>
+            </label>
+            <button type="submit">現在天気を取得</button>
+          </form>
+          <div id="current-status" class="status" role="status"></div>
+          <div id="current-result" class="result"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <span class="section-number">02</span>
+            <div>
+              <h2>5日間予報</h2>
+              <p>厚木市や移動先の3時間ごとの予報を指定件数分表示します。</p>
+            </div>
+          </div>
+          <button id="atsugi-forecast-button" class="quick-button" type="button">
+            厚木市の予報を確認
+          </button>
+          <form id="forecast-form" class="form">
+            <label>
+              都市名
+              <input
+                id="forecast-city"
+                type="text"
+                value="Atsugi,JP"
+                placeholder="厚木市 / 例: Atsugi,JP"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              件数
+              <input id="forecast-cnt" type="number" min="1" max="40" value="8" />
+            </label>
+            <button type="submit">予報を取得</button>
+          </form>
+          <div id="forecast-status" class="status" role="status"></div>
+          <div id="forecast-result" class="cards"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <span class="section-number">03</span>
+            <div>
+              <h2>複数都市比較</h2>
+              <p>厚木市と移動先の現在天気をまとめて確認します。</p>
+            </div>
+          </div>
+          <form id="compare-form" class="form">
+            <label>
+              都市一覧
+              <input
+                id="compare-cities"
+                type="text"
+                value="atsugi,Tokyo,Osaka"
+                placeholder="例: atsugi,Tokyo,Osaka"
+                autocomplete="off"
+              />
+            </label>
+            <button type="submit">比較する</button>
+          </form>
+          <div id="compare-status" class="status" role="status"></div>
+          <div id="compare-result" class="cards"></div>
+          <div id="compare-errors" class="errors"></div>
+        </section>
+      </section>
+
+        <footer class="footer">© TSUYUKI KENSETSU KOGYO</footer>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
